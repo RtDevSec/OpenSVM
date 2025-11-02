@@ -2,8 +2,8 @@
   <v-container fluid>
     <v-card>
       <v-card-title class="d-flex align-center">
-        <v-icon class="me-2">mdi-file-document-outline</v-icon>
-        <span>System Logs</span>
+        <v-icon color="primary" size="28" class="mr-2">mdi-text-box-check</v-icon>
+        <h2 class="text-h5 font-weight-bold">Registro de Notificaciones</h2>
         <v-spacer></v-spacer>
         <v-btn color="primary" @click="refreshLogs">
           <v-icon left>mdi-refresh</v-icon> Refrescar
