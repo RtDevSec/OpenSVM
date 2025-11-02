@@ -16,6 +16,7 @@ La información recopilada se compara con la **National Vulnerability Database (
 
 OpenSVM también facilita la **exportación de los análisis a formato PDF**, de manera rápida y sencilla, para generar reportes claros y profesionales.
 
+![API Key Configuration](docs/presentacion_img.png)
 ---
 
 ## Tecnologías utilizadas
