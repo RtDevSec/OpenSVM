@@ -1,0 +1,44 @@
+import time
+import json
+import requests
+import winreg
+
+SERVER_URL = "{{SERVER_URL}}"  # Se reemplaza al generar el EXE
+API_TOKEN = "{{API_TOKEN}}"    # Se reemplaza al generar el EXE
+
+def get_installed_software():
+    softwares = []
+    reg_path = r"SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall"
+    try:
+        hkey = winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, reg_path)
+        for i in range(winreg.QueryInfoKey(hkey)[0]):
+            try:
+                subkey_name = winreg.EnumKey(hkey, i)
+                subkey = winreg.OpenKey(hkey, subkey_name)
+                name, _ = winreg.QueryValueEx(subkey, "DisplayName")
+                version, _ = winreg.QueryValueEx(subkey, "DisplayVersion")
+                softwares.append({"DisplayName": name, "DisplayVersion": version})
+            except Exception:
+                continue
+    except Exception:
+        pass
+    return softwares
+
+while True:
+    try:
+        data = get_installed_software()
+        print(f"[INFO] Detectadas {len(data)} aplicaciones en Windows")
+
+        headers = {
+            "Content-Type": "application/json",
+            "Authorization": f"Token {API_TOKEN}"
+        }
+        # Ignoramos verificación SSL para facilitar doble clic en LAN segura
+        resp = requests.post(SERVER_URL, json={"softwares": data}, headers=headers, timeout=1060
+        , verify=False)
+        print(f"[INFO] Enviado a servidor: {resp.status_code}")
+
+    except Exception as e:
+        print(f"[ERROR] Error enviando datos: {e}")
+
+    time.sleep(60)

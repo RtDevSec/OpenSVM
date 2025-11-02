@@ -1,0 +1,47 @@
+% ----------------- Tabla nodos auditados -----------------
+\noindent
+\begin{tcolorbox}[
+    enhanced,
+    colback=blue!5!white,
+    colframe=blue!60!black,
+    title=Nodos Auditados,
+    width=\textwidth,
+    boxrule=0.8pt,
+    arc=4pt,
+    fonttitle=\bfseries\large,
+    halign title=center,
+    valign title=center,
+    title height=1cm,
+    drop shadow={black!25!white, opacity=0.2},
+    left=2pt,
+    right=2pt
+]
+\rowcolors{2}{blue!10!white}{white}
+\begin{longtable}{|>{\centering\arraybackslash}p{3cm}|>{\centering\arraybackslash}p{2.8cm}|>{\centering\arraybackslash}p{3cm}|>{\centering\arraybackslash}p{3cm}|>{\centering\arraybackslash}p{2.8cm}|}
+\hline
+\rowcolor{blue!20}
+\textbf{\small Hostname} & \textbf{\small IP} & \textbf{\small SO} & \textbf{\small Serial} & \textbf{\small MAC Address} \\
+\hline
+\endfirsthead
+
+\hline
+\rowcolor{blue!20}
+\textbf{\small Hostname} & \textbf{\small IP} & \textbf{\small SO} & \textbf{\small Serial} & \textbf{\small MAC Address} \\
+\hline
+\endhead
+
+\hline
+\endfoot
+
+{% for h in hosts_data %}
+{\small {{ h.hostname_escaped }}} &
+{\small {{ h.ip_escaped }}} &
+{\small {{ h.version }}} &
+{\small {{ h.host.serial_number|default:"-" }}} &
+{\small {{ h.host.mac_address|default:"-" }}} \\
+\hline
+{% endfor %}
+
+
+\end{longtable}
+\end{tcolorbox}

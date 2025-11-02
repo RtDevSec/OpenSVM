@@ -1,0 +1,66 @@
+services:
+  # -----------------------------
+  # PostgreSQL
+  # -----------------------------
+  db:
+    container_name: svm_db
+    image: postgres:latest
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: svmuser
+      POSTGRES_PASSWORD: svmpass
+      POSTGRES_DB: svmdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U svmuser -d svmdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # -----------------------------
+  # Backend Django
+  # -----------------------------
+  backend:
+    build: ./backend
+    command: >
+      sh -c "
+      python manage.py makemigrations &&
+      python manage.py migrate &&
+      python manage.py runserver 0.0.0.0:8000
+      "
+    volumes:
+      - ./backend:/app
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+
+  # -----------------------------
+  # Frontend Vue 3 (Vite)
+  # -----------------------------
+  frontend:
+    build: ./frontend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    env_file:
+      - .env  # ← Carga variables desde aquí
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+    depends_on:
+      - backend
+
+# -----------------------------
+# Volúmenes persistentes
+# -----------------------------
+volumes:
+  pgdata:

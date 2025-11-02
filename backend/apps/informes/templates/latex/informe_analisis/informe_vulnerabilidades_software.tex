@@ -1,0 +1,150 @@
+{% for item in hosts_data %}
+% --- Tarjeta principal del host ---
+\begin{center}
+\begin{tcolorbox}[
+    enhanced,
+    breakable=true,
+    colback=blue!5!white,
+    colframe=blue!60!black,
+    title={\Large \textbf{🔍 {{ item.hostname_escaped }} - {{ item.host.ip }} - {{ item.version }}}},
+    width=0.98\textwidth,
+    boxrule=0.8pt,
+    arc=6pt,
+    fonttitle=\bfseries\large,
+    halign title=center,
+    valign title=center,
+    title height=0.8cm,
+    drop shadow={blue!25!white, opacity=0.2},
+    boxsep=2mm,
+    left=2mm, right=2mm,
+    top=2mm, bottom=2mm
+]
+
+{% if item.softwares %}
+% --- Tabla unificada de software ---
+\rowcolors{2}{blue!10!white}{white}
+\begin{longtable}{|
+>{\raggedright\arraybackslash}p{3.2cm}|
+>{\centering\arraybackslash}p{2.2cm}|
+>{\centering\arraybackslash}p{2.2cm}|
+>{\centering\arraybackslash}p{5.8cm}|}   % <-- CVE centrado
+\hline
+\rowcolor{blue!20}
+\textbf{Software} & \textbf{Versión} & \textbf{Criticidad} & \textbf{CVE} \\
+\hline
+\endfirsthead
+\hline
+\rowcolor{blue!20}
+\textbf{Software} & \textbf{Versión} & \textbf{Criticidad} & \textbf{CVE} \\
+\hline
+\endhead
+\hline
+\endfoot
+
+{% for s in item.softwares %}
+    {% if s.cve_info %}
+        {% for cve in s.cve_info %}
+{{ s.nombre }} & {{ s.version }} &
+{% if s.criticidad == "alta" %}
+\cellcolor{red!20}\textbf{ALTA}
+{% elif s.criticidad == "media" %}
+\cellcolor{orange!20}\textbf{MEDIA}
+{% else %}
+\cellcolor{green!20}\textbf{BAJA}
+{% endif %}
+&
+\begin{tabular}{c}   % <--- CVE centrado incluso en multilinea
+{{ cve.cve_id }}
+\end{tabular}
+\\
+\hline
+        {% endfor %}
+    {% else %}
+{{ s.nombre }} & {{ s.version }} & \cellcolor{gray!20}\textbf{N/A} & - \\
+\hline
+    {% endif %}
+{% endfor %}
+\end{longtable}
+
+{% else %}
+% --- Mensaje cuando no hay datos ---
+\begin{center}
+\vspace{0.5cm}
+\textbf{\Large ⚠️ Nodo No Auditado}
+\vspace{0.3cm}
+\end{center}
+{% endif %}
+
+\end{tcolorbox}
+\end{center}
+
+{% if item.softwares %}
+% --- Detalles extendidos por SOFTWARE ---
+{% for s in item.softwares %}
+    {% if s.cve_info %}
+\vspace{0.2cm}
+
+% --- Vulnerabilidades Detectadas ---
+\begin{tcolorbox}[enhanced, colback=red!3!white, colframe=red!60!black,
+    title={\textbf{⚠️ {{ s.nombre }} - {{ s.version }} - Vulnerabilidades Detectadas}}, width=0.98\textwidth,
+    boxrule=0.8pt, arc=4pt, fonttitle=\bfseries, halign title=left, boxsep=2mm,
+    left=3mm, right=3mm, top=2mm, bottom=2mm, drop shadow={red!20!white, opacity=0.1},
+    breakable=true
+]
+        {% for cve in s.cve_info %}
+\begin{tcolorbox}[colback=white, colframe=red!40!white, boxrule=0.5pt,
+    arc=2pt, left=2mm, right=2mm, top=1mm, bottom=1mm,
+    before skip=0.1cm, after skip=0.1cm, breakable=true
+]
+\textbf{\textcolor{red!80!black}{🔓 {{ cve.cve_id }}}} \\[2pt]
+{\footnotesize {{ cve.description }} }
+\end{tcolorbox}
+        {% endfor %}
+\end{tcolorbox}
+
+% --- Mitigaciones IA ---
+{% for cve in s.cve_info %}
+    {% if cve.mitigacion_texto %}
+\vspace{0.2cm}
+\begin{tcolorbox}[
+    enhanced,
+    colback=white,
+    colframe=blue!80!black,
+    coltext=black,
+    title={\textcolor{white}{\textbf{🧠 {{ s.nombre }} - {{ s.version }} - Mitigación IA para {{ cve.cve_id }}}}}, 
+    fonttitle=\bfseries\small,
+    coltitle=blue!90!white,
+    title style={
+        fill horizontal,
+        left color=blue!60!cyan, 
+        right color=blue!80!black,
+        text=white
+    },
+    width=0.98\textwidth,
+    boxrule=1.5pt,
+    arc=6pt,
+    left=4mm, right=4mm, top=3mm, bottom=3mm,
+    breakable=true,
+    drop shadow={blue!50!black, opacity=0.4},
+    halign title=left
+]
+{\small {{ cve.mitigacion_texto }} }
+\end{tcolorbox}
+    {% endif %}
+{% endfor %}
+
+\vspace{0.3cm}
+    {% endif %}
+{% endfor %}
+{% endif %}
+
+% --- Separador visual entre hosts ---
+\begin{center}
+\tikz \draw[blue!30, line width=2pt, dash pattern=on 6pt off 3pt] (0,0) -- (0.5\textwidth,0);
+\end{center}
+
+{% if not loop.last %}
+\vspace{0.5cm}
+{% endif %}
+
+{% endfor %}

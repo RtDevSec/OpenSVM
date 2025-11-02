@@ -1,0 +1,61 @@
+import time
+import json
+import requests
+import subprocess
+import urllib3
+
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+
+SERVER_URL = "{{SERVER_URL}}"
+API_TOKEN = "{{API_TOKEN}}"
+
+def get_installed_software():
+    softwares = []
+
+    try:
+        # Debian / Ubuntu
+        result = subprocess.run(["dpkg", "-l"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
+        if result.returncode == 0:
+            lines = result.stdout.decode(errors="ignore").splitlines()
+            for line in lines[5:]:
+                parts = line.split()
+                if len(parts) >= 3:
+                    softwares.append({"DisplayName": parts[1], "DisplayVersion": parts[2]})
+            return softwares
+    except FileNotFoundError:
+        pass
+
+    try:
+        # RPM (CentOS/Fedora)
+        result = subprocess.run(["rpm", "-qa"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
+        if result.returncode == 0:
+            lines = result.stdout.decode(errors="ignore").splitlines()
+            for pkg in lines:
+                if "-" in pkg:
+                    name_version = pkg.rsplit("-", 1)
+                    softwares.append({"DisplayName": name_version[0], "DisplayVersion": name_version[1]})
+                else:
+                    softwares.append({"DisplayName": pkg, "DisplayVersion": "Desconocida"})
+            return softwares
+    except FileNotFoundError:
+        pass
+
+    return softwares
+
+while True:
+    try:
+        data = get_installed_software()
+        print(f"[INFO] Detectadas {len(data)} aplicaciones en Linux")
+
+        headers = {
+            "Content-Type": "application/json",
+            "Authorization": f"Token {API_TOKEN}"
+        }
+
+        resp = requests.post(SERVER_URL, json={"softwares": data}, headers=headers, timeout=1060, verify=False)
+        print(f"[INFO] Enviado a servidor: {resp.status_code}")
+
+    except Exception as e:
+        print(f"[ERROR] Error enviando datos: {e}")
+
+    time.sleep(60)

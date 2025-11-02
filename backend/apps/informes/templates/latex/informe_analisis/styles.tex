@@ -1,0 +1,111 @@
+% =========================== PAQUETES ============================
+\usepackage[a4paper, left=2cm, right=2cm, top=3cm, bottom=3cm]{geometry}
+\usepackage[spanish]{babel} % Paquete para usar el idioma español
+\usepackage{graphicx} % Paquete para insertar imágenes
+\usepackage{xcolor} % Paquete para manejar colores
+\usepackage[absolute,overlay]{textpos} % Paquete para superponer texto sobre imágenes
+\usepackage{babel} % Paquete para manejar fechas en español
+\usepackage{helvet} % Paquete para cambiar la fuente del documento
+\usepackage{tocloft} % Paquete para personalizar el índice
+\usepackage{titlesec} % Paquete para personalizar los títulos de secciones y capítulos
+\usepackage{fancyhdr} % Paquete para personalizar el encabezado y pie de página
+\usepackage{tabularx, colortbl} % preámbulo
+\usepackage{tcolorbox}  % preámbulo
+% Fix fancyhdr warning
+\setlength{\headheight}{46.27916pt} % Adjust the header height
+\addtolength{\topmargin}{-34.27916pt} % Adjust the top margin
+
+% =========================== CONFIGURACIÓN DE FUENTES ============================
+% Fuentes sans-serif disponibles en texlive-fonts-recommended
+% (Descomenta UNA sola opción según la fuente que desees usar)
+
+% --- Helvetica (clásica, limpia y muy usada)
+%\usepackage[scaled]{helvet}
+%\renewcommand{\familydefault}{\sfdefault}
+
+% --- TeX Gyre Heros (equivalente libre a Helvetica)
+%\usepackage{tgheros}
+%\renewcommand{\familydefault}{\sfdefault}
+
+% --- Avant Garde (geométrica, estilo años 70)
+\usepackage{avant}
+\renewcommand{\familydefault}{\sfdefault}
+
+% --- Computer Modern Sans Serif (por defecto de LaTeX)
+%\renewcommand{\familydefault}{\sfdefault}
+
+% --- Latin Modern Sans (versión mejorada de Computer Modern)
+%\usepackage{lmodern}
+%\renewcommand{\familydefault}{\sfdefault}
+
+% --- Bera Sans (limpia, moderna, parecida a Verdana)
+%\usepackage[scaled]{berasans}
+%\renewcommand{\familydefault}{\sfdefault}
+
+% --- Nimbus Sans (similar a Helvetica, incluida en muchas instalaciones)
+%\usepackage{nimbus}
+%\renewcommand{\familydefault}{\sfdefault}
+
+% --- Bitstream Charter (no estrictamente sans, pero útil para cuerpos de texto)
+%\usepackage{charter}
+%\renewcommand{\familydefault}{\sfdefault}
+
+% --- Utopia (otra fuente profesional, más clásica)
+%\usepackage{utopia}
+%\renewcommand{\familydefault}{\sfdefault}
+
+% ========================= FIN CONFIGURACIÓN DE FUENTES =========================
+
+
+% =========================== CONFIGURACIÓN DE TÍTULOS ============================
+\titleformat{\chapter}[hang]
+    {\normalfont\huge\bfseries}
+    {\thechapter}
+    {1em}
+    {}
+
+% =========================== CONFIGURACIÓN DEL ÍNDICE ============================
+% Definir el color primario para el índice
+\definecolor{colorPrimarioCC}{HTML}{1c5cac}
+
+% Personalización del formato de las partes en el índice
+\renewcommand{\cftpartfont}{\color{colorPrimarioCC}\bfseries} % Color y negrita para "Partes"
+\renewcommand{\cftchapfont}{\color{colorPrimarioCC}\Large\bfseries} % Color y tamaño para "Capítulos"
+\renewcommand{\cftsecfont}{\color{black}} % Color para "Secciones"
+\renewcommand{\cftsubsecfont}{\color{gray}} % Color para "Subsecciones"
+
+% Ajustar el espacio entre los elementos en el índice
+\setlength{\cftbeforechapskip}{2.5em}  % Espacio antes de cada capítulo
+\setlength{\cftbeforesecskip}{2em}  % Espacio antes de cada sección (ajustar este valor)
+\setlength{\cftbeforesubsecskip}{1.5em}  % Espacio antes de cada subsección
+
+% Ajustar márgenes para secciones y subsecciones en el índice
+\cftsetindents{section}{1.5em}{3em}  % Márgenes de las secciones
+\cftsetindents{subsection}{3em}{4em}  % Márgenes de las subsecciones
+
+
+% =========================== CONFIGURACION TABLAS ============================
+
+\usepackage{array} % Mejor control de tablas
+\usepackage{longtable} % Para tablas largas que cruzan múltiples páginas
+\usepackage{booktabs} % Para tablas más profesionales
+\usepackage{multirow} % Para celdas combinadas
+\usepackage{wrapfig} % Para figuras y tablas flotantes
+\usepackage{float} % Mejor control de posicionamiento
+
+% Configuración para tablas
+\setlength{\tabcolsep}{4pt} % Espaciado entre columnas
+\renewcommand{\arraystretch}{1.2} % Espaciado entre filas
+
+% =========================== CONFIGURACION METRICAS ============================
+\usepackage{tcolorbox} % 
+
+
+% =========================== CONFIGURACIÓN DE ENCABEZADOS Y PIE DE PÁGINA ============================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\includegraphics[height=1.50cm]{OpenSVM_Logo.png}}
+\fancyhead[R]{\today}
+\fancyfoot[L]{\copyright~\the\year\ - OpenSVM - {\fontsize{6}{6}\selectfont\textbf{Responsabilidad y Colaboración:} OpenSVM es un proyecto de software de código abierto disponible en GitHub.}}
+\fancyfoot[R]{Página \thepage}

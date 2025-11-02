@@ -1,0 +1,29 @@
+\documentclass{report}
+
+% =========================== CONFIGURACIONES GENERALES ============================
+\input{styles.tex} % Configuración de estilos
+
+\begin{document}
+\thispagestyle{empty} % -- OMITIR ENCABEZADO Y PIE
+
+% =============================== PORTADA ===========================================
+\input{portada.tex}
+\newpage
+
+% ============================== METRICAS POR HOST =====================================
+\input{metricas_hosts.tex}
+\newpage
+
+% ============================== INFORME HOSTS =====================================
+{% if hosts|length > 0 %}
+\input{informe_hosts.tex}
+\newpage
+{% endif %}
+
+% ============ INFORME VULNERABILIDADES Y MITIGACIONES POR SOFTWARE ================
+{% if hosts_data|length > 0 %}
+\input{informe_vulnerabilidades_software.tex}
+\newpage
+{% endif %}
+
+\end{document}

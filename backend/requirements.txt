@@ -1,0 +1,17 @@
+# ======================================================================================
+#                           BACKEND || SVM OPEN
+# ======================================================================================
+
+Django>=5.2                 # Framework principal de Django
+djangorestframework          # Para crear la API REST
+celery                       # Para tareas asyncronas
+django-cors-headers          # Permite requests cross-origin (frontend Vue 3)
+python-dotenv                # Para cargar variables de entorno desde un archivo .env
+requests                     # Para consumir APIs externas (como NVD)
+gunicorn                     # Servidor WSGI para producción
+psycopg2-binary              # Conector PostgreSQL para Django
+dj-database-url              # Para parsear DATABASE_URL desde .env
+pyinstaller                  # Herramienta para generar ejecutables (.exe) de scripts Python
+Pillow                       # Biblioteca de manipulación de imágenes
+openai                       # Modulo de integración para IA - OpenAI
+google-genai                 # Modulo de integracion para ia - Google Gemini

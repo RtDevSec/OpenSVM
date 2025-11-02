@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+env/
+venv/
+venv*/
+.Python
+*.sqlite3
+
+# Django
+*.log
+*.pot
+*.pyc
+local_settings.py
+db.sqlite3
+/media/
+staticfiles/
+
+# Environment
+.env
+.env.*.local
+.env.backup
+
+# Node
+node_modules/
+dist/
+npm-debug.log
+yarn-error.log
+yarn-debug.log
+
+# IDEs
+.vscode/
+.idea/
+*.iml
+
+# macOS
+.DS_Store
+
+# Build artifacts
+build/
+pip-wheel-metadata/
+*.egg-info/
+.eggs/
+
+# PyInstaller
+dist/
+build/
+
+
+# URLs in proyect
+/backend/media/user_profiles

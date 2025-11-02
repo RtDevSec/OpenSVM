@@ -1,0 +1,314 @@
+% ----------------- Caja de Resumen General -----------------
+\begin{center}
+\begin{tcolorbox}[
+    enhanced,
+    colback=blue!5!white,
+    colframe=blue!60!black,
+    title=Resumen General,
+    width=0.75\textwidth, % <-- más pequeña
+    boxrule=0.6pt,
+    arc=3pt,
+    fonttitle=\bfseries\large, % <-- tamaño título reducido
+    halign title=center,
+    valign title=center,
+    title height=0.9cm % <-- más pequeño
+]
+
+\small % <-- escala general más pequeña
+
+% ---- Tabla principal de métricas ----
+\rowcolors{2}{blue!10!white}{white}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}X>{\centering\arraybackslash}p{3cm}@{}}
+\hline
+\textbf{Métrica} & \textbf{Valor} \\
+\hline
+
+Nodos totales &
+\begin{tcolorbox}[
+    colback=white,
+    colframe=blue!60!black,
+    boxrule=0.6pt,
+    arc=3pt,
+    left=3pt, right=3pt, top=1pt, bottom=1pt,
+    halign=center,
+    valign=center,
+    fontupper=\bfseries\normalsize % <-- números más pequeños
+]
+{{ total_hosts }}
+\end{tcolorbox} \\
+\hline
+
+Software Analizado &
+\begin{tcolorbox}[
+    colback=white,
+    colframe=blue!60!black,
+    boxrule=0.6pt,
+    arc=3pt,
+    left=3pt, right=3pt, top=1pt, bottom=1pt,
+    halign=center,
+    valign=center,
+    fontupper=\bfseries\normalsize
+]
+{{ total_softwares }}
+\end{tcolorbox} \\
+\hline
+\end{tabularx}
+
+\vspace{0.3cm}
+
+% ----------------- Nodos Vulnerables por SO -----------------
+\begin{tabular}{@{}c@{\hspace{5pt}}c@{\hspace{5pt}}c@{}}
+{% for dashboard in so_dashboards %}
+\begin{minipage}{0.32\textwidth}
+    \begin{tcolorbox}[
+        enhanced,
+        colback=colorPrimarioCC!5,
+        colframe=colorPrimarioCC!60,
+        boxrule=0.6pt,
+        arc=4pt,
+        title={\color{colorPrimarioCC}\bfseries\small {{ dashboard.so }}},
+        coltitle=colorPrimarioCC,
+        halign title=center,
+        valign title=center,
+        width=\textwidth,
+        left=6pt, right=6pt, top=6pt, bottom=6pt,
+        title height=0.75cm
+    ]
+    \centering
+    \textbf{\Large\textcolor{red}{{ dashboard.vulnerables }}}\\ % <-- reducido
+    \scriptsize\textcolor{gray}{Nodos Vulnerables}\\
+    \scriptsize\textcolor{gray}{(\textcolor{red}{{ dashboard.porcentaje_vulnerables|floatformat:0 }}\%)}\\[3pt]
+
+    \textbf{\normalsize {{ dashboard.total_hosts }}}\\
+    \scriptsize\textcolor{gray}{Total de Nodos}
+    \end{tcolorbox}
+\end{minipage}
+{% if not forloop.last %} & {% endif %}
+{% endfor %}
+\end{tabular}
+
+\end{tcolorbox}
+\end{center}
+
+
+\vspace{0.2cm}
+
+
+% ----------------- Análisis Global de Nodos -----------------
+\begin{center}
+\begin{tcolorbox}[
+    enhanced,
+    colback=gray!5!white,
+    colframe=gray!70!black,
+    title=Análisis Global de Nodos,
+    width=0.8\textwidth,
+    boxrule=0.8pt,
+    arc=4pt,
+    fonttitle=\bfseries\Large,
+    halign title=center,
+    valign title=center,
+    title height=1cm
+]
+
+% Hosts Vulnerables
+\textbf{Hosts Vulnerables (Media/Alta):} 
+\begin{tcolorbox}[
+    colback=white,
+    colframe=red!80!black,
+    boxrule=0.8pt,
+    arc=4pt,
+    left=4pt, right=4pt, top=1pt, bottom=1pt,
+    halign=center,
+    valign=center,
+    fontupper=\bfseries\normalsize,
+    width=3cm
+]
+{{ hosts_vulnerables|length }} ({{ porcentaje_vulnerables|floatformat:1 }}\%)
+\end{tcolorbox}
+
+\begin{tcolorbox}[
+    colback=red!70!white,
+    colframe=red!90!black,
+    boxrule=0pt,
+    width={{ porcentaje_vulnerables }}\textwidth,
+    height=0.5cm,
+    sharp corners
+]
+\end{tcolorbox}
+
+% Hosts No Vulnerables
+\textbf{Hosts No Vulnerables (Baja o sin vulnerabilidades):} 
+\begin{tcolorbox}[
+    colback=white,
+    colframe=green!70!black,
+    boxrule=0.8pt,
+    arc=4pt,
+    left=4pt, right=4pt, top=1pt, bottom=1pt,
+    halign=center,
+    valign=center,
+    fontupper=\bfseries\normalsize,
+    width=3cm
+]
+{{ hosts_no_vulnerables|length }} ({{ porcentaje_no_vulnerables|floatformat:1 }}\%)
+\end{tcolorbox}
+
+\begin{tcolorbox}[
+    colback=green!70!black,
+    colframe=green!90!black,
+    boxrule=0pt,
+    width={{ porcentaje_no_vulnerables }}\textwidth,
+    height=0.5cm,
+    sharp corners
+]
+\end{tcolorbox}
+
+\end{tcolorbox}
+\end{center}
+
+
+% ----------------- Vulnerabilidades por Criticidad -----------------
+\vspace{0.15cm}
+\begin{center}
+\begin{tcolorbox}[
+    enhanced,
+    colback=colorPrimarioCC!3,
+    colframe=colorPrimarioCC!40,
+    boxrule=0.8pt,
+    arc=6pt,
+    title={\color{white}\bfseries CVSS - Critcidad},
+    fonttitle=\bfseries\Large,
+    coltitle=white,
+    halign title=center,
+    valign title=center,
+    left=6pt, right=6pt, top=6pt, bottom=6pt,
+    width=0.75\textwidth,
+    title background=colorPrimarioCC!70,
+    drop shadow={black!25!white, opacity=0.2},
+    title height=1cm
+]
+
+\rowcolors{2}{colorPrimarioCC!10}{white}
+
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}X>{\centering\arraybackslash}p{2.5cm}@{}}
+\hline
+\textbf{Criticidad} & \textbf{Cantidad} \\
+\hline
+{% for criticidad, count in vuln_por_criticidad %}
+{{ criticidad }} & 
+\begin{tcolorbox}[
+    colback=white,
+    colframe=colorPrimarioCC!40,
+    boxrule=0.8pt,
+    arc=4pt,
+    left=4pt, right=4pt, top=1pt, bottom=1pt,
+    halign=center,
+    valign=center,
+    fontupper=\bfseries\large
+]
+{{ count }}
+\end{tcolorbox} \\
+{% endfor %}
+\hline
+\end{tabularx}
+
+\end{tcolorbox}
+\end{center}
+
+
+
+% ----------------- Mitigaciones IA -----------------
+\vspace{0.15cm}
+\begin{center}
+\begin{tcolorbox}[
+    enhanced,
+    colback=white,
+    colframe=blue!80!black,
+    title={\textbf{\textcolor{white}{🧠 Mitigaciones con Inteligencia Artificial}}},
+    fonttitle=\bfseries\Large,
+    coltitle=white,
+    title style={
+        fill horizontal,
+        left color=blue!60!cyan,
+        right color=blue!80!black
+    },
+    width=0.80\textwidth, % <-- Reducido (antes 0.95)
+    boxrule=1pt,
+    arc=5pt,
+    left=3mm, right=3mm, top=2mm, bottom=2mm, % <-- Menos margen
+    halign title=center,
+    valign title=center,
+    drop shadow={blue!50!black, opacity=0.25},
+    breakable=true
+]
+
+\small % <-- Texto más pequeño
+
+\rowcolors{2}{blue!5!white}{white}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}X>{\centering\arraybackslash}p{3cm}@{}} % <-- Columna más estrecha
+\hline
+\textbf{Métrica IA} & \textbf{Cantidad} \\
+\hline
+
+Total CVEs Detectados &
+\begin{tcolorbox}[
+    colback=white,
+    colframe=blue!70!black,
+    boxrule=0.8pt,
+    arc=4pt,
+    left=3pt, right=3pt, top=1pt, bottom=1pt,
+    halign=center,
+    valign=center,
+    fontupper=\bfseries\normalsize
+]
+{{ total_cves }}
+\end{tcolorbox} \\
+\hline
+
+CVEs con Mitigación IA Generada &
+\begin{tcolorbox}[
+    colback=white,
+    colframe=green!70!black,
+    boxrule=0.8pt,
+    arc=4pt,
+    left=3pt, right=3pt, top=1pt, bottom=1pt,
+    halign=center,
+    valign=center,
+    fontupper=\bfseries\normalsize
+]
+{{ total_cves_mitigadas_ia }}
+\end{tcolorbox} \\
+\hline
+
+CVEs Pendientes de Mitigación &
+\begin{tcolorbox}[
+    colback=white,
+    colframe=orange!80!black,
+    boxrule=0.8pt,
+    arc=4pt,
+    left=3pt, right=3pt, top=1pt, bottom=1pt,
+    halign=center,
+    valign=center,
+    fontupper=\bfseries\normalsize
+]
+{{ total_cves_pendientes }}
+\end{tcolorbox} \\
+\hline
+
+Tasa de Mitigación IA &
+\begin{tcolorbox}[
+    colback=white,
+    colframe=purple!80!black,
+    boxrule=0.8pt,
+    arc=4pt,
+    left=3pt, right=3pt, top=1pt, bottom=1pt,
+    halign=center,
+    valign=center,
+    fontupper=\bfseries\normalsize
+]
+{{ porcentaje_mitigacion_ia|floatformat:1 }}\%
+\end{tcolorbox} \\
+\hline
+
+\end{tabularx}
+\end{tcolorbox}
+\end{center}

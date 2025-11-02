@@ -1,0 +1,62 @@
+import time
+import json
+import requests
+import subprocess
+import os
+import urllib3
+
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+
+SERVER_URL = "{{SERVER_URL}}"
+API_TOKEN = "{{API_TOKEN}}"
+
+def get_user_software_mac():
+    softwares = []
+    try:
+        result = subprocess.run(
+            ["system_profiler", "-json", "SPApplicationsDataType"],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60
+        )
+        apps_data = json.loads(result.stdout.decode())
+        apps = apps_data.get("SPApplicationsDataType", [])
+
+        valid_prefixes = (
+            "/Applications",
+            "/System/Applications",
+            os.path.expanduser("~/Applications")
+        )
+
+        for app in apps:
+            path = app.get("path", "")
+            if any(path.startswith(prefix) for prefix in valid_prefixes):
+                name = app.get("_name", "Desconocido")
+                version = app.get("version", "Desconocida")
+                softwares.append({
+                    "DisplayName": name,
+                    "DisplayVersion": version
+                })
+
+        print(f"[INFO] Detectadas {len(softwares)} aplicaciones en macOS")
+
+    except Exception as e:
+        print(f"[ERROR] Error al obtener software macOS: {e}")
+
+    return softwares
+
+
+while True:
+    try:
+        data = get_user_software_mac()
+        headers = {
+            "Content-Type": "application/json",
+            "Authorization": f"Token {API_TOKEN}"
+        }
+
+        resp = requests.post(SERVER_URL, json={"softwares": data},
+                             headers=headers, timeout=360, verify=False)
+        print(f"[INFO] Enviado a servidor: {resp.status_code}")
+
+    except Exception as e:
+        print(f"[ERROR] Error enviando datos: {e}")
+
+    time.sleep(60)
