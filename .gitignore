@@ -21,7 +21,6 @@ staticfiles/
 # Environment
 .env
 .env.*.local
-.env.backup
 
 # Node
 node_modules/
@@ -51,3 +50,4 @@ build/
 
 # URLs in proyect
 /backend/media/user_profiles
+\000_ignore_necesario
