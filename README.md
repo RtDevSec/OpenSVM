@@ -106,7 +106,7 @@ Permite acceder al backend desde otros dispositivos en la misma red local (LAN) 
 
 ---
 
-> ⚠️ El stack Necesita 2 API_TOKEN para funcionar. Uno principal y otro como ADDON.
+> ⚠️ El stack Necesita 3 API_TOKEN. Dos necesario para funcionalidad y otro como ADDON.
 
 
 ## Paso 2.1: Obtener API Key de NVD 
