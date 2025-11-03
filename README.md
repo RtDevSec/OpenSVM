@@ -80,7 +80,7 @@ Antes de empezar, asegúrate de tener instalados los siguientes componentes:
 - **Docker** y **Docker Compose** [[Docker](https://www.docker.com/)]
 
 
-## Clonar el repositorio
+## Paso 1: Clonar el repositorio
 
 ## Ubicarnos en la ruta raiz 
 
