@@ -1,8 +1,7 @@
 # OpenSVM – Open System Vulnerability Management
 
-[![build-badge](https://img.shields.io/badge/build-passing-brightgreen)](#)
 [![license-badge](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![issues-badge](https://img.shields.io/badge/issues-welcome-orange)](https://github.com/RtDevSec/svm-open/issues)
+[![issues-badge](https://img.shields.io/badge/issues-welcome-orange)](https://github.com/RtDevSec/OpenSVM/issues)
 [![nvd-badge](https://img.shields.io/badge/NVD-API_Key-success)](https://nvd.nist.gov/developers/request-an-api-key)
 [![weather-badge](https://img.shields.io/badge/Weather-API_Key-info)](https://home.openweathermap.org/api_keys)
 [![gemini-badge](https://img.shields.io/badge/Google-Gemini-blueviolet)](https://aistudio.google.com/api-keys)
